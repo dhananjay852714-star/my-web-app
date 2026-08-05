@@ -5,33 +5,23 @@ body {
 }
 
 
-.name-style {  border-radius: 10px;
+.input { width:250px;
+    height:35px;    
+    border-radius: 10px;
     color: indigo;
     background-color: yellow;
     border: 2px solid red;}
-.email-style {border-radius: 10px;
-    color: indigo;
-    background-color: yellow;
-    border: 2px solid red; }
-.pass-style { border-radius: 10px;
-    color: indigo;
-    background-color: yellow;
-    border: 2px solid red; }
-.mobile-style { border-radius: 10px;
-    color: indigo;
-    background-color: yellow;
-    border: 2px solid red; }
+
 
 /* Buttons ke liye */
-.btn-style {
+.btn-style {width:150px;
+            height:35px;
     border-radius: 20px;
     color: red;
-    background-color: yellow;
-    margin: 20px;
-    font-size: 30px;
+    background-color: pink;
+    margin: 10px;
+    font-size: 25px;
     font-family: 'Magneto', sans-serif;
-    height: 50px;
-    width: 170px;
     border: 2px solid red;
     cursor: pointer;
 }
