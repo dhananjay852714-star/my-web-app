@@ -27,7 +27,7 @@ def submit():
         cur.close()
         conn.close()
         
-        return f"<br><center><font face='Cooper' color='Red'><h5> WELCOME, {name}!! </h5></font></center><br><font face='Cooper' color='Red'><marquee><h6>This is Dhananjay World!!</h6></marquee></font>"
+        return f"<br><center><font face='Cooper' color='Red'><h5> WELCOME, {name}!! </h5></font></center><br><font face='Cooper' color='Red'><marquee><h6>This is world of Dhananjay.!!</h6></marquee></font>"
     
     except Exception as e:
         return f"<h1>Error aaya:</h1> {str(e)}<br><a href='/'>Try again</a>"
