@@ -1,30 +1,57 @@
 /* style.css */
 body { 
     background-color: pink; 
-    font-family: sans-serif; 
+    font-family: sans-serif;
+    margin:0;
+    padding:10px;
+}
+
+/* Heading title sizing */
+.form-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: orangered;
+    white-space: nowrap;
+}
+/* Table layout & equal row spacing */
+.form-table {
+    margin: auto;
+    border-collapse: separate;
+    border-spacing: 0px 10px; /* Har row ke beech me exact same gap rakhta hai */
+}
+
+/* Text ko 1 line me rakhne aur align karne ke liye */
+.label-td {
+    text-align: left;
+    white-space: nowrap; /* Text ko niche tootne nahi dega */
+
+    font-size: 14px;
+    font-weight: bold;
+    padding-right: 5px;
 }
 
 /* Inputs ke liye */
 .input { 
-    width: 250px;
+    width: 200px;
     height: 35px;    
     border-radius: 10px;
     color: indigo;
     background-color: yellow;
     border: 2px solid red;
-    padding-left: 10px; /* Text left border se chipke nahi */
+    padding-left: 8px; /* Text left border se chipke nahi */
     box-sizing: border-box; /* Width fix rakhta hai */
+    font-size:12px;
 }
 
 /* Buttons ke liye */
 .btn-style {
-    width: 130px; /* Table cell ke hisaab se 130px perfect rahega */
-    height: 40px;
+    width: 100px; /* Table cell ke hisaab se 130px perfect rahega */
+    height: 38px;
     border-radius: 20px;
     color: red;
     background-color: white;
     margin: 5px;
-    font-size: 16px; /* 25px se ghatakar 16px kiya taaki text fit aaye */
+    font-size: 14px; /* 25px se ghatakar 16px kiya taaki text fit aaye */
     font-weight: bold;
     font-family: 'Magneto', sans-serif;
     border: 2px solid red;
