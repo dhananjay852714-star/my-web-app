@@ -4,24 +4,38 @@ body {
     font-family: sans-serif; 
 }
 
-
-.input { width:250px;
-    height:35px;    
+/* Inputs ke liye */
+.input { 
+    width: 250px;
+    height: 35px;    
     border-radius: 10px;
     color: indigo;
     background-color: yellow;
-    border: 2px solid red;}
-
+    border: 2px solid red;
+    padding-left: 10px; /* Text left border se chipke nahi */
+    box-sizing: border-box; /* Width fix rakhta hai */
+}
 
 /* Buttons ke liye */
-.btn-style {width:150px;
-            height:35px;
+.btn-style {
+    width: 130px; /* Table cell ke hisaab se 130px perfect rahega */
+    height: 40px;
     border-radius: 20px;
     color: red;
-    background-color: pink;
-    margin: 10px;
-    font-size: 25px;
+    background-color: white;
+    margin: 5px;
+    font-size: 16px; /* 25px se ghatakar 16px kiya taaki text fit aaye */
+    font-weight: bold;
     font-family: 'Magneto', sans-serif;
     border: 2px solid red;
     cursor: pointer;
+    box-sizing: border-box; /* Exact size maintain karega */
+    display: inline-block;
+    transition: all 0.3s ease; /* Smooth hover effect */
+}
+
+/* Jab mouse button par jaye (Hover Effect) */
+.btn-style:hover {
+    background-color: red;
+    color: white;
 }
