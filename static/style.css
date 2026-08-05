@@ -1,6 +1,6 @@
 /* style.css */
 body { 
-    background-image: url('Nature.png'); 
+    background-image: url('nature.png'); 
     background-size: cover; /* Image ko puri screen par fit karne ke liye */
     background-position: center;
     background-repeat: no-repeat;
