@@ -5,27 +5,19 @@ body {
 }
 
 
-.name-style { margin-left: 150px; border-radius: 10px;
-    width: 220px;
-    height: 40px;
+.name-style {  border-radius: 10px;
     color: indigo;
     background-color: yellow;
     border: 2px solid red;}
-.email-style { margin-left: 130px;border-radius: 10px;
-    width: 220px;
-    height: 40px;
+.email-style {border-radius: 10px;
     color: indigo;
     background-color: yellow;
     border: 2px solid red; }
-.pass-style { margin-left: 126px;border-radius: 10px;
-    width: 220px;
-    height: 40px;
+.pass-style { border-radius: 10px;
     color: indigo;
     background-color: yellow;
     border: 2px solid red; }
-.mobile-style { margin-left: 86px;border-radius: 10px;
-    width: 220px;
-    height: 40px;
+.mobile-style { border-radius: 10px;
     color: indigo;
     background-color: yellow;
     border: 2px solid red; }
