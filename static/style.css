@@ -1,9 +1,14 @@
 /* style.css */
 body { 
-    background-color: pink; 
+    background-image: url('Nature.png'); 
+    background-size: cover; /* Image ko puri screen par fit karne ke liye */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* Scroll karne par image apni jagah rahegi */
+    
     font-family: sans-serif;
-    margin:0;
-    padding:10px;
+    margin: 0;
+    padding: 10px;
 }
 
 /* Heading title sizing */
