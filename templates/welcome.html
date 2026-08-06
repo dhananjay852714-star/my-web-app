@@ -7,8 +7,9 @@
 <body style="font-family: Arial; padding: 20px; background-color: #f9f9f9;">
 
     <!-- अगर डेटाबेस से नाम आ गया है तो यहाँ चमकेगा -->
-    <div style="width:100%;">
+    
     {% if name %}
+     <div style="width: 100%; background: rgba(255, 255, 255, 0.85); padding: 15px 0; text-align: center; margin-bottom: 25px; box-shadow: 0px 2px 5px rgba(0,0,0,0.1);">
         <center>
             <font face="Cooper" color="Red">
                 <h2>WELCOME, {{ name }}!!</h2>
@@ -18,12 +19,14 @@
             </font>
         </center>
         <hr>
+</div>
     {% endif %}
-    </div>
+    
 
     <br>
     <!-- जमीन कैलकुलेटर फॉर्म (सुरक्षा पासवर्ड के साथ) -->
-    <div style="background: white; padding: 20px; border-radius: 15px; width: 400px; margin: 0 auto; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">
+    <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(6px); padding: 20px; border-radius: 15px; width: 400px; margin: 0 auto; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255, 255, 255, 0.3);">
+        
         <h3>जमीन माप कैलकुलेटर (धुर में बदलें)</h3>
         
         <form action="/calculate-land" method="POST">
@@ -46,7 +49,7 @@
             <input type="text" name="ae" placeholder="एकड़ डालें" class="input" style="width: 90%; padding: 8px; margin-bottom: 15px;"><br>
 
             <center>
-                <button type="submit" class="btn-style" style="padding: 10px 20px; background: red; color: white; border: none; border-radius: 5px;">हिसाब लगाएं</button>
+                <button type="submit" class="btn-style" style="padding: 10px 20px; background: red; color: white; border: none; border-radius: 5px; width:100px; height:50px;">हिसाब लगाएं</button>
             </center>
         </form>
     </div>
