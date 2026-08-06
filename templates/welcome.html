@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome - Dhananjay World</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="font-family: Arial; padding: 20px; background-color: #f9f9f9;">
+
+    <!-- यूजर का नाम और वेलकम मैसेज -->
+    <center>
+        <font face="Cooper" color="Red">
+            <h2>WELCOME, {{ name }}!!</h2>
+        </font>
+        <font face="Cooper" color="Red">
+            <marquee><h6>This is world of Dhananjay.!!</h6></marquee>
+        </font>
+    </center>
+    <hr>
+
+    <br>
+    <!-- तेरा देसी लैंड कैलकुलेटर (जो तूने कॉपी पर डिजाइन किया है) -->
+    <div style="background: white; padding: 20px; border-radius: 15px; width: 400px; margin: 0 auto; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">
+        <h3>जमीन माप कैलकुलेटर (धुर में बदलें)</h3>
+        
+        <form action="/calculate-land" method="POST">
+            <!-- यहाँ वो सारे इनपुट हैं जो तूने कॉपी में बनाए थे -->
+            <label><b>लग्गी (कितने हाथ की है?):</b></label><br>
+            <input type="text" name="hand" placeholder="हाथ दर्ज करें" class="input" style="width: 90%; padding: 8px; margin-bottom: 10px;"><br>
+
+            <label><b>डेसीमल में कितनी जमीन है?</b></label><br>
+            <input type="text" name="de" placeholder="डेसीमल डालें" class="input" style="width: 90%; padding: 8px; margin-bottom: 10px;"><br>
+
+            <label><b>हेक्टेयर में कितनी जमीन है?</b></label><br>
+            <input type="text" name="hec" placeholder="हेक्टेयर डालें" class="input" style="width: 90%; padding: 8px; margin-bottom: 10px;"><br>
+
+            <label><b>एकड़ में कितनी जमीन है?</b></label><br>
+            <input type="text" name="ae" placeholder="एकड़ डालें" class="input" style="width: 90%; padding: 8px; margin-bottom: 15px;"><br>
+
+            <center>
+                <button type="submit" class="btn-style" style="padding: 10px 20px; background: red; color: white; border: none; border-radius: 5px;">हिसाब लगाएं</button>
+            </center>
+        </form>
+    </div>
+
+    <!-- अगर कैलकुलेशन का रिजल्ट आया है तो यहाँ दिखेगा -->
+    {% if result %}
+        <div style="margin-top: 20px; text-align: center;">
+            <h3 style="color: green;">{{ result }}</h3>
+        </div>
+    {% endif %}
+
+    <br>
+    <center><a href="/">Logout / Go Back</a></center>
+
+</body>
+</html>
