@@ -6,24 +6,31 @@
 </head>
 <body style="font-family: Arial; padding: 20px; background-color: #f9f9f9;">
 
-    <!-- यूजर का नाम और वेलकम मैसेज -->
-    <center>
-        <font face="Cooper" color="Red">
-            <h2>WELCOME, {{ name }}!!</h2>
-        </font>
-        <font face="Cooper" color="Red">
-            <marquee><h6>This is world of Dhananjay.!!</h6></marquee>
-        </font>
-    </center>
-    <hr>
+    <!-- अगर डेटाबेस से नाम आ गया है तो यहाँ चमकेगा -->
+    {% if name %}
+        <center>
+            <font face="Cooper" color="Red">
+                <h2>WELCOME, {{ name }}!!</h2>
+            </font>
+            <font face="Cooper" color="Red">
+                <marquee><h6>This is world of Dhananjay.!!</h6></marquee>
+            </font>
+        </center>
+        <hr>
+    {% endif %}
 
     <br>
-    <!-- तेरा देसी लैंड कैलकुलेटर (जो तूने कॉपी पर डिजाइन किया है) -->
+    <!-- जमीन कैलकुलेटर फॉर्म (सुरक्षा पासवर्ड के साथ) -->
     <div style="background: white; padding: 20px; border-radius: 15px; width: 400px; margin: 0 auto; box-shadow: 0px 0px 10px rgba(0,0,0,0.1);">
         <h3>जमीन माप कैलकुलेटर (धुर में बदलें)</h3>
         
         <form action="/calculate-land" method="POST">
-            <!-- यहाँ वो सारे इनपुट हैं जो तूने कॉपी में बनाए थे -->
+            
+            <!-- सिक्योरिटी पासवर्ड बॉक्स -->
+            <label><b>सुरक्षा हेतु अपना पासवर्ड दर्ज करें:</b></label><br>
+            <input type="password" name="password" placeholder="अपना पासवर्ड डालें" class="input" required style="width: 90%; padding: 8px; margin-bottom: 10px;"><br>
+
+            <!-- लग्गी और जमीन के इनपुट -->
             <label><b>लग्गी (कितने हाथ की है?):</b></label><br>
             <input type="text" name="hand" placeholder="हाथ दर्ज करें" class="input" style="width: 90%; padding: 8px; margin-bottom: 10px;"><br>
 
@@ -42,10 +49,17 @@
         </form>
     </div>
 
-    <!-- अगर कैलकुलेशन का रिजल्ट आया है तो यहाँ दिखेगा -->
+    <!-- अगर पासवर्ड गलत हुआ तो यहाँ एरर दिखेगा -->
+    {% if error %}
+        <div style="margin-top: 20px; padding: 15px; background: #ffebee; border-left: 5px solid #c62828; width: 350px; text-align: center; margin: 20px auto;">
+            <h3 style="color: #b71c1c; font-size: 16px;">{{ error | safe }}</h3>
+        </div>
+    {% endif %}
+
+    <!-- कैलकुलेशन का हिंदी रिजल्ट -->
     {% if result %}
-        <div style="margin-top: 20px; text-align: center;">
-            <h3 style="color: green;">{{ result }}</h3>
+        <div style="margin-top: 20px; padding: 15px; background: #e0f7fa; border-left: 5px solid #00796b; width: 350px; text-align: center; margin: 20px auto;">
+            <h3 style="color: #004d40; font-size: 20px;">{{ result }}</h3>
         </div>
     {% endif %}
 
