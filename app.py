@@ -31,6 +31,31 @@ def submit():
     
     except Exception as e:
         return f"<h1>Error aaya:</h1> {str(e)}<br><a href='/'>Try again</a>"
+@app.route('/calculate-land', methods=['POST'])
+def calculate_land():
+    try:
+        # इनपुट वैल्यू लेना
+        hand_val = float(request.form.get('hand') or 0)
+        de_val = float(request.form.get('de') or 0)
+        hec_val = float(request.form.get('hec') or 0)
+        ae_val = float(request.form.get('ae') or 0)
+
+        # लग्गी का हिसाब
+        R = (hand_val ** 2) if hand_val > 0 else 1.0
+
+        # तेरा कैलकुलेशन लॉजिक (धुर निकालने का)
+        D = (de_val * 193.6) / R if de_val > 0 else 0
+        total_dhur = D + hec_val + ae_val  # (यहाँ अपना पूरा फॉर्मूला सेट कर लेना)
+        
+        # 🟢 हिंदी में आउटपुट मैसेज सेट कर दिया
+        result_msg = f"आपके पास {round(total_dhur, 2)} धुर जमीन है।"
+        
+        # उसी पेज पर वापस भेजेंगे और साथ में नाम और रिजल्ट दोनों देंगे
+        return render_template('welcome.html', name="Dhananjay", result=result_msg)
+
+    except Exception as e:
+        return render_template('welcome.html', result=f"कैलकुलेशन में कुछ गड़बड़ है: {str(e)}")
+        
 
 if __name__ == '__main__':
     app.run()
