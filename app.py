@@ -63,8 +63,10 @@ def calculate_land():
         R = (hand_val ** 2) if hand_val > 0 else 1.0
 
         # तेरा कैलकुलेशन लॉजिक (धुर निकालने का)
-        D = (de_val * 193.6) / R if de_val > 0 else 0
-        total_dhur = D + hec_val + ae_val  
+        D = 193.6/ R if de_val > 0 else 0
+        H = 47,838.56/ R if de_val > 0 else 0
+        A = 19360/ R if de_val > 0 else 0
+        total_dhur = (D * de_val)+ (H *hec_val)+( A  * ae_val)
         
         # हिंदी में आउटपुट मैसेज
         result_msg = f"आपके पास {round(total_dhur, 2)} धुर जमीन है।"
