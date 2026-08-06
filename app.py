@@ -27,35 +27,53 @@ def submit():
         cur.close()
         conn.close()
         
-        return f"<br><center><font face='Cooper' color='Red'><h5> WELCOME, {name}!! </h5></font></center><br><font face='Cooper' color='Red'><marquee><h6>This is world of Dhananjay.!!</h6></marquee></font>"
-    
+        return render_template('welcome.html', name=name)
     except Exception as e:
         return f"<h1>Error aaya:</h1> {str(e)}<br><a href='/'>Try again</a>"
 @app.route('/calculate-land', methods=['POST'])
 def calculate_land():
     try:
-        # इनपुट वैल्यू लेना
+        # यूजर द्वारा डाला गया पासवर्ड ले लिया
+        entered_password = request.form.get('password')
+
+        conn = psycopg2.connect(DATABASE_URL)
+        cur = conn.cursor()
+        
+        # डेटाबेस से चेक करेंगे कि इस पासवर्ड वाला यूजर कौन है और उसका नाम क्या है
+        cur.execute("SELECT name FROM users WHERE password = %s", (entered_password,))
+        user_data = cur.fetchone()
+        
+        cur.close()
+        conn.close()
+
+        # अगर पासवर्ड गलत निकला या डेटाबेस में नहीं मिला
+        if not user_data:
+            return render_template('welcome.html', error="⚠️ पासवर्ड गलत है! कृपया पुनः प्रयास करें या <a href='/' style='color: blue;'>दोबारा रजिस्टर करें</a>।")
+
+        # अगर पासवर्ड सही है, तो डेटाबेस से नाम मिल गया!
+        db_name = user_data[0]
+
+        # यूजर के इनपुट लेना (खाली होने पर 0 मान लेगा)
         hand_val = float(request.form.get('hand') or 0)
         de_val = float(request.form.get('de') or 0)
         hec_val = float(request.form.get('hec') or 0)
         ae_val = float(request.form.get('ae') or 0)
 
-        # लग्गी का हिसाब
+        # लग्गी का हिसाब (R = hand ** 2)
         R = (hand_val ** 2) if hand_val > 0 else 1.0
 
         # तेरा कैलकुलेशन लॉजिक (धुर निकालने का)
         D = (de_val * 193.6) / R if de_val > 0 else 0
-        total_dhur = D + hec_val + ae_val  # (यहाँ अपना पूरा फॉर्मूला सेट कर लेना)
+        total_dhur = D + hec_val + ae_val  
         
-        # 🟢 हिंदी में आउटपुट मैसेज सेट कर दिया
+        # हिंदी में आउटपुट मैसेज
         result_msg = f"आपके पास {round(total_dhur, 2)} धुर जमीन है।"
         
-        # उसी पेज पर वापस भेजेंगे और साथ में नाम और रिजल्ट दोनों देंगे
-        return render_template('welcome.html', name="Dhananjay", result=result_msg)
+        # डेटाबेस से निकाले गए असली नाम (`db_name`) और रिजल्ट के साथ पेज वापस भेजेंगे
+        return render_template('welcome.html', name=db_name, result=result_msg)
 
     except Exception as e:
-        return render_template('welcome.html', result=f"कैलकुलेशन में कुछ गड़बड़ है: {str(e)}")
-        
+        return render_template('welcome.html', error=f"कैलकुलेशन में गड़बड़ है: {str(e)}")
 
 if __name__ == '__main__':
     app.run()
