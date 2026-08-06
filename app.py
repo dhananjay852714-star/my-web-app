@@ -63,9 +63,9 @@ def calculate_land():
         R = (hand_val ** 2) if hand_val > 0 else 1.0
 
         # तेरा कैलकुलेशन लॉजिक (धुर निकालने का)
-        D = 193.6/ R if de_val > 0 else 0
-        H = 47,838.56/ R if de_val > 0 else 0
-        A = 19360/ R if de_val > 0 else 0
+        D = 193.6/ R 
+        H = 47838.56/ R
+        A = 19360/ R 
         total_dhur = (D * de_val)+ (H *hec_val)+( A  * ae_val)
         
         # हिंदी में आउटपुट मैसेज
