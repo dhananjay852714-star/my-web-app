@@ -7,17 +7,19 @@
 <body style="font-family: Arial; padding: 20px; background-color: #f9f9f9;">
 
     <!-- अगर डेटाबेस से नाम आ गया है तो यहाँ चमकेगा -->
+    <div style="width:100%;">
     {% if name %}
         <center>
             <font face="Cooper" color="Red">
                 <h2>WELCOME, {{ name }}!!</h2>
             </font>
             <font face="Cooper" color="Red">
-                <marquee><h6>This is world of Dhananjay.!!</h6></marquee>
+                <marquee><h6>Created by Dhananjay.!!</h6></marquee>
             </font>
         </center>
         <hr>
     {% endif %}
+    </div>
 
     <br>
     <!-- जमीन कैलकुलेटर फॉर्म (सुरक्षा पासवर्ड के साथ) -->
@@ -63,8 +65,6 @@
         </div>
     {% endif %}
 
-    <br>
-    <center><a href="/">Logout / Go Back</a></center>
-
+    
 </body>
 </html>
