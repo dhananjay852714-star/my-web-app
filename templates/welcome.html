@@ -9,7 +9,7 @@
     <!-- अगर डेटाबेस से नाम आ गया है तो यहाँ चमकेगा -->
     
     {% if name %}
-     <div style="width: 100%; background: rgba(255, 255, 255, 0.85); padding: 15px 0; text-align: center; margin-bottom: 25px; box-shadow: 0px 2px 5px rgba(0,0,0,0.1);">
+             <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(6px); padding: 20px; border-radius: 15px; width: 350px; margin: 0 auto; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255, 255, 255, 0.3);"
         <center>
             <font face="Cooper" color="Red">
                 <h2>WELCOME, {{ name }}!!</h2>
@@ -25,8 +25,8 @@
 
     <br>
     <!-- जमीन कैलकुलेटर फॉर्म (सुरक्षा पासवर्ड के साथ) -->
-    <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(6px); padding: 20px; border-radius: 15px; width: 400px; margin: 0 auto; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255, 255, 255, 0.3);">
-        
+        <div style="background: rgba(255, 255, 255, 0.5); backdrop-filter: blur(6px); padding: 20px; border-radius: 15px; width: 350px; margin: 0 auto; box-shadow: 0px 4px 15px rgba(0,0,0,0.1); border: 1px solid rgba(255, 255, 255, 0.3);">
+         
         <h3>जमीन माप कैलकुलेटर (धुर में बदलें)</h3>
         
         <form action="/calculate-land" method="POST">
