@@ -83,6 +83,38 @@ Today i seen you have sent 2 question but due to internet issue as you know i am
  </table>
 
  <br>
+   <input type="text" id="codeInput" class="input" autocomplete="off">
+
+  <button id="btn2111" class="btn-style" onclick="window.location.href='/a'"
+>
+    Start chat
+  </button>
+
+  <button id="btn2107" class="btn-style" onclick="window.location.href='/d'"
+>
+    Start chat
+  </button>
+
+  <script>
+    const input = document.getElementById('codeInput');
+    const btn1 = document.getElementById('btn2111');
+    const btn2 = document.getElementById('btn2107');
+
+    input.addEventListener('input', function () {
+      const value = input.value.trim();
+
+      // पहले दोनों बटनों को छुपा दें
+      btn1.style.display = 'none';
+      btn2.style.display = 'none';
+
+      // सही कोड मैच होने पर संबंधित बटन दिखाएं
+      if (value === '2111') {
+        btn1.style.display = 'inline-block';
+      } else if (value === '2107') {
+        btn2.style.display = 'inline-block';
+      }
+    });
+  </script
  
 </body>
 </html>
