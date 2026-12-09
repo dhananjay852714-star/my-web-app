@@ -1,6 +1,6 @@
 import os
 import psycopg2
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect 
 
 app = Flask(__name__)
 
@@ -76,6 +76,48 @@ def calculate_land():
 
     except Exception as e:
         return render_template('welcome.html', error=f"कैलकुलेशन में गड़बड़ है: {str(e)}")
+
+def fetch_all_messages():
+    conn = get_db_connection()
+    cur = conn.cursor()
+    cur.execute("SELECT name, message FROM chat ORDER BY id ASC")
+    rows = cur.fetchall()
+    cur.close()
+    conn.close()
+    return rows
+
+def insert_message(sender, msg):
+    conn = get_db_connection()
+    cur = conn.cursor()
+    cur.execute(
+        "INSERT INTO chat (name, message) VALUES (%s, %s)",
+        (sender, msg)
+    )
+    conn.commit()
+    cur.close()
+    conn.close()
+
+@app.route("/a", methods=["GET", "POST"])
+def route_a():
+    if request.method == "POST":
+        msg = request.form.get("message", "").strip()
+        if msg:
+            insert_message("a", msg)
+        return redirect("/a")
+
+    messages = fetch_all_messages()
+    return render_template("a.html", messages=messages)
+
+@app.route("/d", methods=["GET", "POST"])
+def route_d():
+    if request.method == "POST":
+        msg = request.form.get("message", "").strip()
+        if msg:
+            insert_message("d", msg)
+        return redirect("/d")
+
+    messages = fetch_all_messages()
+    return render_template("d.html", messages=messages)
 
 if __name__ == '__main__':
     app.run()
