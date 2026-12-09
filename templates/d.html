@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat D</title>
+    <style>
+        body {
+            margin: 0;
+            padding-bottom: 75px;
+            background-color: #121212;
+            font-family: Arial, sans-serif;
+        }
+        table.msg-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table.msg-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #333;
+            color: yellow;
+            font-size: 16px;
+            word-break: break-word;
+        }
+        .msg-a {
+            background-color: #d63384; /* Pink shade for 'a' */
+        }
+        .msg-d {
+            background-color: #0d6efd; /* Blue shade for 'd' */
+        }
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #222;
+            border-top: 2px solid #444;
+        }
+        table.footer-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table.footer-table td {
+            padding: 8px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            font-size: 16px;
+            border: none;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <table class="msg-table">
+        {% for sender, msg in messages %}
+        <tr>
+            <td class="{{ 'msg-a' if sender == 'a' else 'msg-d' }}">
+                {{ msg }}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <footer>
+        <form method="POST" action="/d">
+            <table class="footer-table">
+                <tr>
+                    <td style="width: 78%;">
+                        <input type="text" name="message" maxlength="500" placeholder="Type message as d..." required autofocus autocomplete="off">
+                    </td>
+                    <td style="width: 22%;">
+                        <button type="submit">Send</button>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </footer>
+
+    <script>
+        window.scrollTo(0, document.body.scrollHeight);
+    </script>
+</body>
+</html>
