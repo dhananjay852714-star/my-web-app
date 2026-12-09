@@ -77,6 +77,9 @@ def calculate_land():
     except Exception as e:
         return render_template('welcome.html', error=f"कैलकुलेशन में गड़बड़ है: {str(e)}")
 
+def get_db_connection():
+    return psycopg2.connect(DATABASE_URL)
+
 def fetch_all_messages():
     conn = get_db_connection()
     cur = conn.cursor()
